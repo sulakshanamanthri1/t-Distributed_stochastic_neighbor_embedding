@@ -1,7 +1,6 @@
 import seaborn as sns
-import joblib
-import matplotlib.pyplot as plt
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.manifold import TSNE
@@ -31,30 +30,16 @@ def preprocess_data(df):
     return X_scaled, df
 
 
-def train_and_save_model():
+def transform_data(X_scaled):
 
-    model = TSNE(
+    tsne = TSNE(
         n_components=2,
         perplexity=30,
-        random_state=42
+        random_state=42,
+        init="pca"
     )
 
-    joblib.dump(
-        model,
-        "models/tsne_model.pkl"
-    )
-
-
-def load_model():
-
-    return joblib.load(
-        "models/tsne_model.pkl"
-    )
-
-
-def transform_data(model, X_scaled):
-
-    embeddings = model.fit_transform(X_scaled)
+    embeddings = tsne.fit_transform(X_scaled)
 
     df_tsne = pd.DataFrame(
         embeddings,
